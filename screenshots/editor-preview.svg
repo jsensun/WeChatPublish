@@ -1,0 +1,64 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800">
+  <defs>
+    <linearGradient id="header" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1a1a1a"/><stop offset="1" stop-color="#2a2a2a"/></linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="#f5f5f5" rx="8"/>
+  <!-- Header -->
+  <rect width="1200" height="52" fill="url(#header)" rx="8"/>
+  <rect y="44" width="1200" height="8" fill="url(#header)"/>
+  <text x="20" y="32" fill="#fff" font-family="sans-serif" font-size="18" font-weight="bold">📰 大圣公众号排版工具</text>
+  <text x="240" y="32" fill="#999" font-family="sans-serif" font-size="13">Markdown → 公众号HTML</text>
+  <!-- Toolbar buttons -->
+  <rect x="900" y="12" width="80" height="28" rx="4" fill="#444"/>
+  <text x="920" y="31" fill="#fff" font-family="sans-serif" font-size="12">加载示例</text>
+  <rect x="990" y="12" width="90" height="28" rx="4" fill="#ff6600"/>
+  <text x="1010" y="31" fill="#fff" font-family="sans-serif" font-size="12">📋 复制HTML</text>
+  <!-- Left panel (editor) -->
+  <rect x="0" y="52" width="598" height="700" fill="#fafafa"/>
+  <rect x="0" y="52" width="598" height="36" fill="#e8e8e8"/>
+  <text x="16" y="75" fill="#666" font-family="sans-serif" font-size="13" font-weight="bold">Markdown 输入</text>
+  <text x="300" y="75" fill="#999" font-family="sans-serif" font-size="12">支持 #标题、**加粗**、(图片1:描述)</text>
+  <!-- Editor text lines -->
+  <text x="16" y="120" fill="#1a1a1a" font-family="monospace" font-size="14" font-weight="bold"># 从Mac到Windows</text>
+  <text x="16" y="150" fill="#666" font-family="monospace" font-size="14">说真的，我这种懒人最烦的就是重复操作。</text>
+  <text x="16" y="180" fill="#666" font-family="monospace" font-size="14">比如处理文字里的链接或路径这种事</text>
+  <text x="16" y="220" fill="#1a1a1a" font-family="monospace" font-size="14" font-weight="bold">## 开发过程</text>
+  <text x="16" y="250" fill="#666" font-family="monospace" font-size="14">本以为挺简单的，结果坑一个接一个。</text>
+  <text x="16" y="290" fill="#999" font-family="monospace" font-size="14">(图片1:工具效果演示截图)</text>
+  <text x="16" y="330" fill="#ccc" font-family="monospace" font-size="14" font-weight="bold">---</text>
+  <text x="16" y="370" fill="#1a1a1a" font-family="monospace" font-size="14" font-weight="bold">## 写在最后</text>
+  <text x="16" y="400" fill="#666" font-family="monospace" font-size="14">项目地址在这里：[GitHub](https://...)</text>
+  <!-- Divider -->
+  <rect x="598" y="52" width="4" height="700" fill="#ddd"/>
+  <!-- Right panel (preview) -->
+  <rect x="602" y="52" width="598" height="700" fill="#fff"/>
+  <rect x="602" y="52" width="598" height="36" fill="#e8e8e8"/>
+  <text x="618" y="75" fill="#666" font-family="sans-serif" font-size="13" font-weight="bold">实时预览</text>
+  <text x="800" y="75" fill="#999" font-family="sans-serif" font-size="12">橘色主题 · 字间距1px · 行高2.0</text>
+  <!-- Preview content box -->
+  <rect x="640" y="100" width="522" height="600" rx="4" fill="#fff" stroke="#eee"/>
+  <!-- Preview title -->
+  <text x="820" y="150" fill="#1a1a1a" font-family="sans-serif" font-size="22" font-weight="bold" text-anchor="middle">从Mac到Windows</text>
+  <!-- Preview paragraphs -->
+  <text x="660" y="200" fill="#1a1a1a" font-family="sans-serif" font-size="15" letter-spacing="1">说真的，我这种懒人最烦的就是重复操作。</text>
+  <text x="660" y="230" fill="#1a1a1a" font-family="sans-serif" font-size="15" letter-spacing="1">比如处理文字里的链接或路径这种事：选</text>
+  <text x="660" y="260" fill="#1a1a1a" font-family="sans-serif" font-size="15" letter-spacing="1">中复制，切到浏览器，粘贴，回车。</text>
+  <!-- Preview H2 -->
+  <rect x="660" y="310" width="5" height="24" rx="2" fill="#ff6600"/>
+  <text x="673" y="328" fill="#1a1a1a" font-family="sans-serif" font-size="18" font-weight="bold" letter-spacing="1">开发过程，比我想的坎坷</text>
+  <!-- Preview paragraph -->
+  <text x="660" y="370" fill="#1a1a1a" font-family="sans-serif" font-size="15" letter-spacing="1">本以为挺简单的，结果坑一个接一个。</text>
+  <!-- Preview img placeholder -->
+  <rect x="660" y="400" width="480" height="120" rx="6" fill="#f0f0f0"/>
+  <text x="900" y="465" fill="#999" font-family="sans-serif" font-size="14" text-anchor="middle">图片1：工具效果演示截图</text>
+  <!-- Preview hr -->
+  <rect x="660" y="540" width="480" height="1" fill="#e5e5e5"/>
+  <!-- Preview H2 -->
+  <rect x="660" y="570" width="5" height="24" rx="2" fill="#ff6600"/>
+  <text x="673" y="588" fill="#1a1a1a" font-family="sans-serif" font-size="18" font-weight="bold" letter-spacing="1">写在最后</text>
+  <text x="660" y="625" fill="#1a1a1a" font-family="sans-serif" font-size="15" letter-spacing="1">项目地址在这里：</text>
+  <text x="660" y="655" fill="#ff6600" font-family="sans-serif" font-size="15" font-weight="bold" letter-spacing="1">https://github.com/jsensun/...</text>
+  <!-- Footer -->
+  <rect x="0" y="752" width="1200" height="48" fill="#f0f0f0" rx="8"/>
+  <text x="600" y="778" fill="#999" font-family="sans-serif" font-size="12" text-anchor="middle">标点转换 · 橘色主题 · 图片占位 · 链接样式 · 列表排版</text>
+</svg>

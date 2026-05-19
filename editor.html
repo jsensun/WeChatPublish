@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>大圣公众号排版工具</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  background: #f5f5f5;
+  color: #333;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.header {
+  background: #1a1a1a;
+  color: #fff;
+  padding: 12px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.header h1 {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.header .subtitle {
+  font-size: 13px;
+  color: #999;
+  margin-left: 12px;
+}
+
+.btn {
+  background: #ff6600;
+  color: #fff;
+  border: none;
+  padding: 8px 20px;
+  border-radius: 4px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.btn:hover { opacity: 0.9; }
+
+.btn-secondary {
+  background: #444;
+  margin-left: 10px;
+}
+
+.main {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+.panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.panel-label {
+  background: #e8e8e8;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: bold;
+  color: #666;
+  flex-shrink: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.panel-label .hint {
+  font-size: 12px;
+  font-weight: normal;
+  color: #999;
+}
+
+.left-panel {
+  border-right: 1px solid #ddd;
+}
+
+#editor {
+  flex: 1;
+  width: 100%;
+  padding: 16px;
+  font-size: 14px;
+  line-height: 1.8;
+  border: none;
+  outline: none;
+  resize: none;
+  font-family: "Consolas", "Monaco", monospace;
+  background: #fafafa;
+}
+
+#editor::placeholder {
+  color: #bbb;
+}
+
+.right-panel {
+  background: #fff;
+}
+
+#preview-container {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+}
+
+.preview-area {
+  max-width: 677px;
+  margin: 0 auto;
+  padding: 30px 20px;
+  font-size: 15px;
+  line-height: 2.0;
+  color: #1a1a1a;
+  background: #fff;
+  letter-spacing: 1px;
+}
+
+/* 预览区样式 */
+.preview-area h1 {
+  text-align: center;
+  font-size: 22px;
+  font-weight: bold;
+  margin: 40px 0 25px 0;
+  color: #1a1a1a;
+  letter-spacing: 1px;
+}
+.preview-area h2 {
+  font-size: 18px;
+  font-weight: bold;
+  margin: 35px 0 20px 0;
+  color: #1a1a1a;
+  border-left: 5px solid #ff6600;
+  padding-left: 12px;
+  line-height: 1.6;
+}
+.preview-area p {
+  margin: 22px 0;
+  text-align: justify;
+  line-height: 2.0;
+}
+.preview-area strong { font-weight: bold; color: #1a1a1a; }
+.preview-area a { color: #ff6600; text-decoration: none; font-weight: bold; }
+.preview-area hr { border: none; border-top: 1px solid #e5e5e5; margin: 30px 0; }
+.preview-area ul, .preview-area ol { line-height: 2.0; margin: 22px 0; padding-left: 25px; }
+.preview-area li { margin: 8px 0; }
+.preview-area img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 35px auto;
+  border-radius: 6px;
+}
+
+.divider {
+  width: 1px;
+  background: #ddd;
+  cursor: col-resize;
+}
+
+.footer {
+  background: #f0f0f0;
+  padding: 8px 24px;
+  font-size: 12px;
+  color: #999;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.toast {
+  position: fixed;
+  top: 60px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #333;
+  color: #fff;
+  padding: 10px 24px;
+  border-radius: 4px;
+  font-size: 14px;
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+  z-index: 100;
+}
+
+.toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <div>
+      <span style="font-weight:bold;font-size:18px;">📰 大圣公众号排版工具</span>
+      <span class="subtitle">Markdown → 公众号HTML</span>
+    </div>
+    <div>
+      <button class="btn btn-secondary" onclick="loadExample()">加载示例</button>
+      <button class="btn" onclick="copyHTML()">📋 复制HTML</button>
+      <button class="btn btn-secondary" onclick="downloadHTML()">⬇️ 下载HTML</button>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="panel left-panel">
+      <div class="panel-label">
+        <span>Markdown 输入</span>
+        <span class="hint">支持 #标题、**加粗**、(图片1:描述)、-列表、---分隔线</span>
+      </div>
+      <textarea id="editor" placeholder="# 文章标题&#10;&#10;说真的，我这种懒人最烦的就是重复操作。&#10;&#10;## 开发过程，比我想的坎坷&#10;&#10;本以为挺简单的，结果坑一个接一个。&#10;&#10;- **依赖问题**。跨电脑使用要重新安装依赖&#10;- **气泡位置飘忽不定**。在不同分辨率的显示器下&#10;&#10;(图片1:工具效果演示截图)&#10;&#10;---&#10;&#10;## 写在最后&#10;&#10;项目地址在这里：[GitHub](https://github.com/jsensun/popclip-links-windows)&#10;&#10;(图片2:Github项目预览截图)&#10;"></textarea>
+    </div>
+
+    <div class="panel right-panel">
+      <div class="panel-label">
+        <span>实时预览</span>
+        <span class="hint">自动应用橘色主题、字间距1px、行高2.0</span>
+      </div>
+      <div id="preview-container">
+        <div class="preview-area" id="preview">
+          <p style="color:#999;text-align:center;padding:60px 0;">左侧输入 Markdown，右侧自动生成预览</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    自动处理：标点转换 · 橘色主题 · 图片占位 · 链接样式 · 列表排版
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const editor = document.getElementById('editor');
+const preview = document.getElementById('preview');
+const toast = document.getElementById('toast');
+
+// 默认示例文章
+const EXAMPLE = `# 从Mac到Windows，我为了省下那几秒钟，自己开发了一个效率工具
+
+说真的，我这种懒人最烦的就是重复操作。
+
+比如处理文字里的链接或路径这种事：选中复制，切到浏览器，粘贴，回车。一天重复几十次，看着不起眼，加起来时间真不少。
+
+之前在Mac上用PopClip，选中文本就有气泡弹出来，点一下就能打开链接或路径，省了不少事。换到Windows后才发现，**原来没有类似的东西**。
+
+这得自己搞一个。
+
+(图片1：popclip-links-windows工具效果演示)
+
+## 开发过程，比我想的坎坷
+
+本以为挺简单的，结果坑一个接一个。
+
+先是用OpenCode搭框架，做了几版都不满意。后来试了付费版AI代码助手TRAE AI，花了3美元免费额度，用Gemini帮忙，总算把整个项目框架搭起来了。过程还挺顺利的。
+
+用下来最大的感受是，**国内外这些模型都很玄学**。有时候用起来特别顺，但接续的时候就翻车。说到底，就是得不停地试错和调整提示词，才能控制它的输出。
+
+---
+
+## 夸夸OpenCode，我的心头好
+
+这里不得不提一嘴OpenCode，**才是真正的效率神器**。
+
+不需要任何网络环境，就能用上大量的免费额度调用最新的模型。不管我是写文章、找资料还是搞创意，大部分情况下都用它。
+
+---
+
+## 工具到底做成了什么样
+
+不过有两个坑折腾了好久：
+
+- **依赖问题**。跨电脑使用要重新安装依赖。
+- **气泡位置飘忽不定**。在不同分辨率的显示器下，气泡弹出来的位置不一样，而且极其不稳定。修复了好几次才勉强满意。
+- 还有一个强迫症的坎。气泡周围总有一个透明框，还带透明底，死活去不掉。后来还是经过OpenCode帮忙才去除掉。
+
+**现在的功能：**
+- 鼠标选中文本后，如果包含网址，弹出气泡一键打开网址
+- 如果包含路径，直接打开路径，相对路径也不在话下
+- 没有任何链接和路径时，可直接点击气泡中的文字进行搜索
+- 搜索引擎可在后台设置中自行更换
+- 支持排除列表，把不需要弹出气泡的程序加进去，就不会被打扰
+
+(图片2：设置界面截图)
+
+---
+
+## 写在最后
+
+有了AI之后，感觉自己强大了很多。以前想都不敢想的一些想法，现在能通过自己的指导让AI落地，简直是太爽了。
+
+这个工具已经上传到GitHub了，这期间我只是指挥OpenCode让它完成了项目的搭建和上传以及内容的介绍，其中我什么都没干，此时我还能看点其他的东西。不知道节省了多少时间。要像之前的话，光研究、上传和发布，也要搞上几个小时。
+
+项目地址在这里：[https://github.com/jsensun/popclip-links-windows](https://github.com/jsensun/popclip-links-windows)
+
+前些天落地的几个想法，后面我会陆陆续续给大家继续分享的，我也会上传到GitHub上面。这里先透露一下，一个是将电脑发出的国外语言音频自动翻译的功能。一个是使用语音控制电脑打开工具的软件。
+
+(图片3：Github项目预览截图)
+`;
+
+// 页面加载后自动加载示例
+window.addEventListener('DOMContentLoaded', () => {
+  editor.value = EXAMPLE;
+  updatePreview();
+});
+
+// 实时更新
+editor.addEventListener('input', updatePreview);
+
+function showToast(msg) {
+  toast.textContent = msg;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 2000);
+}
+
+function loadExample() {
+  editor.value = EXAMPLE;
+  updatePreview();
+  showToast('示例已加载');
+}
+
+// ===== Markdown → HTML 核心转换 =====
+function updatePreview() {
+  const md = editor.value || '';
+  if (!md.trim()) {
+    preview.innerHTML = '<p style="color:#999;text-align:center;padding:60px 0;">左侧输入 Markdown，右侧自动生成预览</p>';
+    return;
+  }
+  
+  const html = markdownToWechat(md);
+  preview.innerHTML = html;
+}
+
+function markdownToWechat(markdown) {
+  let html = markdown;
+  
+  // 1. 保护代码块
+  const codeBlocks = [];
+  html = html.replace(/```[\s\S]*?```/g, (match) => {
+    codeBlocks.push(match);
+    return `__CODE_BLOCK_${codeBlocks.length - 1}__`;
+  });
+  
+  // 2. 保护行内代码
+  const inlineCodes = [];
+  html = html.replace(/`([^`]+)`/g, (match) => {
+    inlineCodes.push(match);
+    return `__INLINE_CODE_${inlineCodes.length - 1}__`;
+  });
+  
+  // 3. 链接 [text](url) → <a>
+  html = html.replace(/\[([^\]]+)\]\((https?:\/\/[^\)]+)\)/g, '<a href="$2">$1</a>');
+  
+  // 4. 纯URL → <a>
+  html = html.replace(/(https?:\/\/[^\s\n]+)/g, '<a href="$1">$1</a>');
+  
+  // 5. 加粗 **text**
+  html = html.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+  
+  // 6. 斜体 *text*
+  html = html.replace(/\*([^\*]+)\*/g, '<em>$1</em>');
+  
+  // 7. 分隔线
+  html = html.replace(/^(\-\-\-|\*\*\*|___)(\s*)$/gm, '<hr>');
+  html = html.replace(/\n\s*\n(\-\-\-|\*\*\*|___)\s*\n\s*\n/g, '\n\n<hr>\n\n');
+  html = html.replace(/\n(\-\-\-|\*\*\*|___)\s*\n/g, '\n<hr>\n');
+  
+  // 8. 图片占位 (图片X：描述) 或 [图片X：描述]
+  html = html.replace(/^[\(\[](图片\d+)[:：]?\s*([^\]\)]*)?[\]\)]$/gim, (match, num, desc) => {
+    const label = desc ? `${num}：${desc}` : `${num}：请替换为真实截图`;
+    return makePlaceholderImg(label);
+  });
+  
+  // 9. 无序列表
+  let inList = false;
+  const lines = html.split('\n');
+  const result = [];
+  let listItems = [];
+  
+  for (let line of lines) {
+    const trimmed = line.trim();
+    
+    if (trimmed.startsWith('- ') || trimmed.startsWith('* ')) {
+      const item = trimmed.slice(2);
+      listItems.push(`<li>${item}</li>`);
+      inList = true;
+    } else if (/^\d+\.\s/.test(trimmed)) {
+      const item = trimmed.replace(/^\d+\.\s/, '');
+      listItems.push(`<li>${item}</li>`);
+      inList = true;
+    } else {
+      if (inList && listItems.length > 0) {
+        result.push(`<ul>\n${listItems.join('\n')}\n</ul>`);
+        listItems = [];
+        inList = false;
+      }
+      result.push(line);
+    }
+  }
+  
+  if (listItems.length > 0) {
+    result.push(`<ul>\n${listItems.join('\n')}\n</ul>`);
+  }
+  
+  html = result.join('\n');
+  
+  // 10. 标题：## → h2, ### → h3
+  // H1
+  html = html.replace(/^(#\s+)(.+)$/gm, '<h1>$2</h1>');
+  // H2
+  html = html.replace(/^(##\s+)(.+)$/gm, '<h2>$2</h2>');
+  // H3
+  html = html.replace(/^(###\s+)(.+)$/gm, '<h3 style="font-size:17px;font-weight:bold;margin:30px 0 15px;color:#1a1a1a;padding-left:8px;">$2</h3>');
+  
+  // 11. 普通段落（未包裹的行转为<p>）
+  const paragraphs = html.split('\n\n');
+  const processed = paragraphs.map(p => {
+    p = p.trim();
+    if (!p) return '';
+    if (p.startsWith('<')) return p; // 已经是HTML标签
+    if (p === '<hr>') return p;
+    return `<p>${p}</p>`;
+  });
+  html = processed.filter(p => p).join('\n\n');
+  
+  // 12. 标点转换（保护标签内的内容）
+  html = convertPunctuation(html);
+  
+  // 13. 恢复代码块
+  html = html.replace(/__CODE_BLOCK_(\d+)__/g, (_, i) => {
+    const code = codeBlocks[+i];
+    const content = code.replace(/```(\w*)\n?/, '').replace(/```\s*$/, '');
+    return `<pre style="background:#f5f5f5;padding:15px;border-radius:4px;overflow-x:auto;margin:22px 0;font-family:monospace;font-size:14px;line-height:1.5;"><code>${escapeHtml(content)}</code></pre>`;
+  });
+  
+  // 14. 恢复行内代码
+  html = html.replace(/__INLINE_CODE_(\d+)__/g, (_, i) => {
+    const code = inlineCodes[+i];
+    const content = code.slice(1, -1);
+    return `<code style="background:#f0f0f0;padding:2px 6px;border-radius:3px;font-family:monospace;font-size:14px;color:#d63384;">${escapeHtml(content)}</code>`;
+  });
+  
+  // 15. 确保所有块级元素不被<p>包裹
+  html = html.replace(/<p>\s*(<img[^>]+>)\s*<\/p>/g, '$1');
+  html = html.replace(/<p>\s*(<pre[\s\S]*?<\/pre>)\s*<\/p>/g, '$1');
+  
+  return html;
+}
+
+// 生成SVG占位图
+function makePlaceholderImg(text) {
+  const escaped = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const svg = `<?xml version="1.0"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="677" height="180">
+  <rect width="100%" height="100%" fill="#f0f0f0"/>
+  <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#999" font-family="-apple-system, sans-serif" font-size="14">${escaped}</text>
+</svg>`;
+  const encoded = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(svg)));
+  return `<img src="${encoded}" alt="${text}" style="width:100%;height:auto;border-radius:6px;display:block;margin:35px auto;">`;
+}
+
+// HTML转义
+function escapeHtml(text) {
+  const div = document.createElement('div');
+  div.textContent = text;
+  return div.innerHTML;
+}
+
+// 标点转换（只转换文本节点，保护HTML标签和URL）
+function convertPunctuation(html) {
+  const parts = [];
+  let current = '';
+  let inTag = false;
+  let inUrl = false;
+  
+  for (let i = 0; i < html.length; i++) {
+    const ch = html[i];
+    
+    if (ch === '<') {
+      if (current) {
+        parts.push({ type: 'text', content: current });
+        current = '';
+      }
+      inTag = true;
+      current += ch;
+    } else if (ch === '>' && inTag) {
+      current += ch;
+      parts.push({ type: 'tag', content: current });
+      current = '';
+      inTag = false;
+    } else {
+      current += ch;
+    }
+  }
+  
+  if (current) {
+    parts.push({ type: inTag ? 'tag' : 'text', content: current });
+  }
+  
+  return parts.map(part => {
+    if (part.type === 'tag') return part.content;
+    // 文本节点：转换标点
+    let text = part.content;
+    // 保护URL
+    const urls = [];
+    text = text.replace(/https?:\/\/[^\s<>"]+/g, (url) => {
+      urls.push(url);
+      return `__URL_${urls.length - 1}__`;
+    });
+    text = text.replace(/,/g, '，');
+    text = text.replace(/!/g, '！');
+    text = text.replace(/\?/g, '？');
+    text = text.replace(/;(?![^<]*>)/g, '；');
+    text = text.replace(/:/g, '：');
+    text = text.replace(/\./g, '。');
+    text = text.replace(/\(/g, '（');
+    text = text.replace(/\)/g, '）');
+    // 恢复URL
+    urls.forEach((url, i) => {
+      text = text.replace(`__URL_${i}__`, url);
+    });
+    return text;
+  }).join('');
+}
+
+// 复制HTML
+async function copyHTML() {
+  const html = preview.innerHTML;
+  await navigator.clipboard.writeText(html);
+  showToast('HTML已复制到剪贴板');
+}
+
+// 下载HTML
+function downloadHTML() {
+  const htmlContent = `<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body { max-width: 677px; margin: 0 auto; padding: 30px 20px; font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; line-height: 2.0; color: #1a1a1a; font-size: 15px; background: #fff; letter-spacing: 1px; }
+h1 { text-align: center; font-size: 22px; font-weight: bold; margin: 40px 0 25px; color: #1a1a1a; }
+h2 { font-size: 18px; font-weight: bold; margin: 35px 0 20px; color: #1a1a1a; border-left: 5px solid #ff6600; padding-left: 12px; line-height: 1.6; }
+h3 { font-size: 17px; font-weight: bold; margin: 30px 0 15px; color: #1a1a1a; padding-left: 8px; }
+p { margin: 22px 0; text-align: justify; line-height: 2.0; }
+strong { font-weight: bold; }
+a { color: #ff6600; text-decoration: none; font-weight: bold; }
+hr { border: none; border-top: 1px solid #e5e5e5; margin: 30px 0; }
+ul, ol { line-height: 2.0; margin: 22px 0; padding-left: 25px; }
+li { margin: 8px 0; }
+img { max-width: 100%; height: auto; display: block; margin: 35px auto; border-radius: 6px; }
+pre { background: #f5f5f5; padding: 15px; border-radius: 4px; overflow-x: auto; font-family: monospace; font-size: 14px; line-height: 1.5; }
+code { background: #f0f0f0; padding: 2px 6px; border-radius: 3px; font-family: monospace; font-size: 14px; color: #d63384; }
+</style>
+</head>
+<body>
+
+${preview.innerHTML}
+
+</body>
+</html>`;
+
+  const blob = new Blob([htmlContent], { type: 'text/html; charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = '公众号文章_' + new Date().toLocaleDateString().replace(/\//g, '-') + '.html';
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast('HTML已下载');
+}
+
+// 快捷键
+editor.addEventListener('keydown', (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+    updatePreview();
+  }
+});
+</script>
+
+</body>
+</html>

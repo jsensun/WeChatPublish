@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>我的公众号排版自动化之旅</title>
+  
+<style type="text/css">
+  body {
+    font-family: -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    font-size: 15px;
+    line-height: 2.0;
+    letter-spacing: 1px;
+    color: #333;
+    background: #fff;
+    margin: 0;
+    padding: 16px;
+  }
+  h1 {
+    font-size: 24px;
+    font-weight: bold;
+    text-align: center;
+    margin: 0 0 12px 0;
+    color: #222;
+    line-height: 1.4;
+  }
+  h2 {
+    font-size: 20px;
+    font-weight: bold;
+    color: #222;
+    border-left: 5px solid #ff6600;
+    padding-left: 12px;
+    margin: 30px 0 15px 0;
+    line-height: 1.4;
+  }
+  h3 {
+    font-size: 18px;
+    font-weight: bold;
+    color: #333;
+    margin: 24px 0 12px 0;
+    line-height: 1.4;
+  }
+  h4, h5, h6 {
+    font-size: 16px;
+    font-weight: bold;
+    color: #333;
+    margin: 20px 0 10px 0;
+    line-height: 1.4;
+  }
+  p {
+    margin: 0 0 16px 0;
+    text-align: justify;
+    word-break: break-word;
+  }
+  a {
+    color: #ff6600 !important;
+    font-weight: bold !important;
+    text-decoration: none !important;
+    border-bottom: none !important;
+  }
+  ul, ol {
+    margin: 10px 0;
+    padding-left: 24px;
+  }
+  li {
+    margin-bottom: 8px;
+    line-height: 2.0;
+  }
+  img {
+    max-width: 100%;
+    width: 100%;
+    height: auto;
+    display: block;
+    margin: 15px 0;
+  }
+  hr {
+    border: none;
+    border-top: 1px solid #e0e0e0;
+    margin: 25px 0;
+  }
+  blockquote {
+    border-left: 4px solid #ff6600;
+    background: #fff8f2;
+    padding: 12px 16px;
+    margin: 15px 0;
+    color: #555;
+    font-size: 14px;
+  }
+  blockquote p {
+    margin: 0;
+  }
+  strong, b {
+    color: #222;
+    font-weight: bold;
+  }
+  code {
+    background: #f5f5f5;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 14px;
+    color: #c7254e;
+    font-family: "SFMono-Regular",Consolas,"Liberation Mono",Menlo,Courier,monospace;
+  }
+  pre {
+    background: #f8f8f8;
+    padding: 12px 16px;
+    border-radius: 4px;
+    overflow-x: auto;
+    margin: 15px 0;
+  }
+  pre code {
+    background: none;
+    padding: 0;
+    color: #333;
+    font-size: 13px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 15px 0;
+    font-size: 14px;
+  }
+  th, td {
+    border: 1px solid #e0e0e0;
+    padding: 8px 12px;
+    text-align: left;
+  }
+  th {
+    background: #fafafa;
+    font-weight: bold;
+  }
+</style>
+
+</head>
+<body>
+<h1 id="_1">我的公众号排版自动化之旅<a class="headerlink" href="#_1" title="Permanent link" style="color:#ff6600;font-weight:bold;text-decoration:none;" ></a></h1>
+<p>大家好，今天想分享一下我最近做的一个小工具，它能把 Markdown 直接转成适合公众号排版的 HTML。</p>
+<hr />
+<h2 id="_2">为什么需要这个工具<a class="headerlink" href="#_2" title="Permanent link" style="color:#ff6600;font-weight:bold;text-decoration:none;" ></a></h2>
+<p>之前每次写公众号文章，都要手动调整格式，非常浪费时间。字间距，行高，颜色，列表，这些琐事消耗了大量精力。</p>
+<hr />
+<h2 id="_3">核心功能介绍<a class="headerlink" href="#_3" title="Permanent link" style="color:#ff6600;font-weight:bold;text-decoration:none;" ></a></h2>
+<p>这个工具支持以下特性，让排版变得轻松:</p>
+<ul>
+<li>支持标准 Markdown 语法</li>
+<li>自动处理英文逗号，转换为中文逗号</li>
+<li>链接统一橘色样式</li>
+<li>图片自动生成 SVG 占位图</li>
+<li>智能识别列表格式</li>
+</ul>
+<p>除了上面这些核心功能外，我还有一些额外的考虑：</p>
+<ul>
+<li><strong>排版样式</strong>：橘色主题，符合公众号审美</li>
+<li><strong>代码高亮</strong>：保留代码块的格式，方便技术类文章</li>
+<li><strong>加粗强调</strong>：关键内容自动加粗</li>
+</ul>
+<hr />
+<h2 id="_4">实际效果展示<a class="headerlink" href="#_4" title="Permanent link" style="color:#ff6600;font-weight:bold;text-decoration:none;" ></a></h2>
+<p>下面是一张占位图片，你可以在公众号后台直接点击替换:</p>
+<p><img alt="文章封面图" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNDAwIDIwMCI+CjxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIiBmaWxsPSIjZjVmNWY1IiBzdHJva2U9IiNkZGQiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWRhc2hhcnJheT0iNiw0Ii8+Cjx0ZXh0IHg9IjUwJSIgeT0iNDUlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjOTk5IiBmb250LXNpemU9IjE2IiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+5paH56ug5bCB6Z2i5Zu+PC90ZXh0Pgo8dGV4dCB4PSI1MCUiIHk9IjY1JSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2JiYiIgZm9udC1zaXplPSIxMiIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPueCueWHu+abv+aNouWbvueJhzwvdGV4dD4KPC9zdmc+" /></p>
+<p>如果你想用另一种方式标记图片，也可以这样写:</p>
+<p><img alt="界面截图" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNDAwIDIwMCI+CjxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIiBmaWxsPSIjZjVmNWY1IiBzdHJva2U9IiNkZGQiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWRhc2hhcnJheT0iNiw0Ii8+Cjx0ZXh0IHg9IjUwJSIgeT0iNDUlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjOTk5IiBmb250LXNpemU9IjE2IiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+55WM6Z2i5oiq5Zu+PC90ZXh0Pgo8dGV4dCB4PSI1MCUiIHk9IjY1JSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2JiYiIgZm9udC1zaXplPSIxMiIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPueCueWHu+abv+aNouWbvueJhzwvdGV4dD4KPC9zdmc+" /></p>
+<hr />
+<h2 id="_5">使用方式<a class="headerlink" href="#_5" title="Permanent link" style="color:#ff6600;font-weight:bold;text-decoration:none;" ></a></h2>
+<p>下载脚本后，直接运行即可：</p>
+<pre><code class="language-bash">python wechat_publish.py article.md
+</code></pre>
+<p>生成的 HTML 文件可以<strong>直接复制</strong>到公众号编辑器。</p>
+<blockquote>
+<p>提示：这个工具使用了 Python 的 markdown 库，请确保先执行 <code>pip install markdown</code>。</p>
+</blockquote>
+<hr />
+<h2 id="_6">补充说明<a class="headerlink" href="#_6" title="Permanent link" style="color:#ff6600;font-weight:bold;text-decoration:none;" ></a></h2>
+<ul>
+<li>功能1：支持自动转换标点符号</li>
+<li>功能2：智能识别短段落为列表</li>
+<li>
+<p>功能3：H2 标题自带橘色左边框</p>
+</li>
+<li>
+<p>（1）兼容性良好，支持 Windows 系统</p>
+</li>
+<li>（2）纯本地运行，无需联网</li>
+<li>（3）代码开源，可根据需求自由修改</li>
+</ul>
+<hr />
+<p>了解更多详情请访问 <a href="https://example.com/wechat-publish" style="color:#ff6600;font-weight:bold;text-decoration:none;" >官方文档</a>。</p>
+<p>感谢阅读，希望这个工具对你有帮助!</p>
+</body>
+</html>
